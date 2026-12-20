@@ -1,0 +1,7 @@
+#reviewPanel,.review-dialog{background:linear-gradient(135deg,#241c26,#141016);color:#f9ebd7;padding:18px;border:1px solid #dabc7644;border-radius:18px;margin:16px 0}
+.review-dialog{max-width:min(92vw,440px);margin:auto}.review-dialog::backdrop{background:#08060acd}
+.review-row,.review-dialog div{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 0;border-bottom:1px solid #fff2;overflow-wrap:anywhere}
+.review-row strong,.review-row p{width:100%}
+.review-row button,.review-dialog button,#dropRows [data-warn]{padding:10px 14px;background:#efce94;color:#211820;border:0;border-radius:24px;cursor:pointer}
+.review-row select,.review-row textarea,.review-row input:not([type=checkbox]),.review-dialog textarea{max-width:100%;padding:12px;background:#181418;color:#fff;border:1px solid #dab77877;border-radius:12px}
+.review-dialog textarea,.review-row textarea{width:100%;min-height:100px}

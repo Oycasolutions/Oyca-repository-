@@ -1,0 +1,24 @@
+body{background:#0b0a0d;--accent:#ff839d;--accent-ink:#240910;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+body.luxe{--accent:#edca8e;--accent-ink:#281502}
+header{padding:15px 0}header a:first-child{font:bold 20px system-ui;letter-spacing:.14em;color:white}
+a,small,output,em{color:var(--accent)}em{font-family:Georgia}
+aside{background:linear-gradient(0deg,#09080bf7 0%,#0a080bd9 50%,#120b1644),url(/assets/oyca-creator-community.jpg) center 24% / cover;border-radius:24px;padding:clamp(18px,4vw,36px);border:1px solid #ffffff1c}
+aside h1{font:bold clamp(36px,5vw,60px)/1.03 system-ui;letter-spacing:-.055em;margin:38px 0 10px}
+aside p{font-size:14px;margin:8px 0;color:#d6d1d5}
+#address{font-weight:600;font-size:18px}
+#notice{font-size:13px}#notice a{display:inline-block;padding:12px 0}
+#registration{background:#141317;border-color:#ffffff20}
+#registration h2{font:bold 28px system-ui;letter-spacing:-.04em;margin:9px 0}
+button,.action{background:var(--accent);color:var(--accent-ink);border:none;border-radius:15px;padding:15px;font-weight:700;min-height:46px}
+button.secondary,.preset{background:#211f24;border:1px solid #ffffff25;color:#eee}
+#themeModes,.presets,#choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.preset{padding:11px 8px;font-size:14px;border-radius:14px;margin:0}
+.preset[aria-pressed=true],#choices label:has(:checked){border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,#131216)}
+#choices label{display:flex;align-items:center;padding:11px 10px;border-radius:12px;border:1px solid #ffffff24;font-size:14px;line-height:1.3;margin:0;min-height:58px}
+input[type=checkbox]{flex:none;accent-color:var(--accent)}input,textarea,select{background:#0c0b0e;font-size:16px;border:1px solid #ffffff2b;border-radius:12px}
+input[type=file]{font-size:13px;padding:10px}input::file-selector-button{background:#28262d;border:none;color:#fff;padding:8px;border-radius:7px}
+details{margin:16px 0}summary{cursor:pointer;padding:9px 0}
+#photos{margin-top:13px}.steps{display:flex;gap:5px;margin-bottom:19px}.steps i{background:#343139;height:4px;flex:1;border-radius:3px}.steps i:first-child,form:has(#profile[hidden]) .steps i{background:var(--accent)}
+#example{font-size:14px;text-align:left;background:#ffffff12;border:1px solid #ffffff40;color:white;padding:10px 13px;width:auto}
+#message{padding-top:14px}dialog{padding:0;max-width:460px;border-color:#ffffff30;overflow:hidden}iframe{border:0;height:78dvh;display:block}dialog button{margin:0;border-radius:0}input[type=color]{padding:5px}
+@media(max-width:849px){main{margin-top:14px}aside h1{margin-top:14px}aside{background-position:center 45%}aside p:first-of-type{display:none}body:has(#business:not([hidden])) aside{display:none}body{padding-inline:14px}#registration{padding:17px}aside small{font-size:10px}}

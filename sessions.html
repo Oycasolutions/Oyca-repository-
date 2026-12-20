@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a consultation | OYCA</title>
+  <link rel="stylesheet" href="/assets/booking.css">
+  <script defer src="/config.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="/assets/oyca-routes.js"></script>
+  <script defer src="/assets/oyca-auth.js"></script>
+  <script defer src="/assets/booking-common.js"></script>
+  <script defer src="/assets/sessions.js"></script>
+</head>
+<body>
+  <nav class="booking-nav" aria-label="Site navigation">
+    <a class="wordmark" href="/" aria-label="OYCA home">OYCA</a>
+    <a href="#my-bookings">My bookings</a>
+  </nav>
+  <main>
+    <header>
+      <h1>Book a free consultation</h1>
+      <p>Pehle 5 minutes free. Aap chahein toh confirmation ke baad 25 minutes ka paid extension le sakte hain.</p>
+    </header>
+
+    <div class="booking-grid">
+      <section class="panel" aria-labelledby="calendar-title">
+        <div class="section-title">
+          <h2 id="calendar-title">Choose a date &amp; time</h2>
+          <span class="time-zone">India time · IST</span>
+        </div>
+        <div id="dates" class="dates" role="group" aria-label="Appointment dates"></div>
+        <p id="calendar-note" class="hint" role="status">Loading available times…</p>
+        <div id="slots" class="slots" role="group" aria-label="Appointment times"></div>
+        <button id="retry-calendar" type="button" hidden>Refresh availability</button>
+      </section>
+
+      <section class="panel" aria-labelledby="details-title">
+        <h2 id="details-title">Your consultation</h2>
+        <form id="booking">
+          <div class="fields">
+            <label>Service
+              <select id="service" required>
+                <option value="">Choose a service</option>
+                <option>Creator consultation</option>
+                <option>Business consultation</option>
+                <option>Learning session</option>
+                <option>Relationship guidance</option>
+                <option>Financial education</option>
+                <option>Personal branding</option>
+              </select>
+            </label>
+            <label>Meeting platform
+              <select id="provider"><option>Google Meet</option><option>Zoom</option></select>
+            </label>
+          </div>
+          <p id="selection" class="readout" aria-live="polite">Select an available time</p>
+          <button id="book" class="primary expand-mobile" type="submit" disabled>Request my free 5 minutes</button>
+          <p class="hint">Meeting link OYCA ki approval ke baad milega.</p>
+          <p id="signin-note" class="hint" hidden><a href="/login.html?next=%2Fsessions.html">Sign in or create an account</a> to request this time.</p>
+        </form>
+        <p id="booking-status" class="status" role="status"></p>
+      </section>
+    </div>
+
+    <section id="my-bookings" class="panel stack" aria-labelledby="bookings-title">
+      <div class="section-title">
+        <h2 id="bookings-title">My bookings</h2>
+        <button type="button" id="refresh-bookings" hidden>Refresh bookings</button>
+      </div>
+      <p id="bookings-message" class="hint" role="status"></p>
+      <p id="payment-status" class="status" role="status"></p>
+      <div id="booking-records" class="records"></div>
+    </section>
+  </main>
+  <dialog id="payment-dialog" aria-labelledby="payment-title">
+    <h2 id="payment-title">Add 25 minutes</h2>
+    <p id="payment-quote" class="readout"></p>
+    <p class="hint">Aapki confirmation ke baad Razorpay checkout khulega.</p>
+    <div class="actions">
+      <button id="pay" class="primary" type="button">Continue to Razorpay</button>
+      <button id="skip-payment" type="button">Back</button>
+    </div>
+    <p id="checkout-status" class="status" role="status"></p>
+  </dialog>
+
+<!-- OYCA_POLICY_NAV -->
+<link rel="stylesheet" href="/assets/oyca-policy.css">
+<nav class="oyca-policy-links" aria-label="Business and policies"><strong>Business &amp; policies</strong><div><a href="/about.html">About OYCA</a><a href="/contact.html">Contact Us</a><a href="/terms.html">Terms &amp; Conditions</a><a href="/privacy.html">Privacy Notice</a><a href="/refund-cancellation.html">Refund &amp; Cancellation</a><a href="/grievance.html">Grievance Redressal</a><a href="/delivery.html">Digital Service Delivery</a><a href="/disclaimer.html">Disclaimer</a><a href="/creator-policy.html">Creator Content Policy</a><a href="/legal.html">All Policies</a></div></nav>
+</body>
+</html>

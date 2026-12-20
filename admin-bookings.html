@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage consultations | OYCA Admin</title>
+  <link rel="stylesheet" href="/assets/booking.css">
+  <script defer src="/config.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="/assets/oyca-routes.js"></script>
+  <script defer src="/assets/oyca-auth.js"></script>
+  <script defer src="/assets/booking-common.js"></script>
+  <script defer src="/assets/admin-bookings.js"></script>
+</head>
+<body>
+  <nav class="booking-nav" aria-label="Admin navigation">
+    <a class="wordmark" href="/admin.html">OYCA Admin</a>
+    <a href="/sessions.html">Customer calendar</a>
+  </nav>
+  <main>
+    <header>
+      <h1>Manage consultations</h1>
+      <p>Manage appointments, availability and extension fees in IST.</p>
+    </header>
+    <p id="dashboard-status" class="status" role="status">Loading booking dashboard…</p>
+
+    <section class="panel stack" aria-labelledby="records-title">
+      <div class="section-title">
+        <h2 id="records-title">Bookings</h2>
+        <label>View
+          <select id="view">
+            <option value="upcoming">Upcoming and in progress</option>
+            <option value="history">Past and cancelled</option>
+          </select>
+        </label>
+        <button type="button" id="reload">Refresh</button>
+      </div>
+      <p id="records-status" class="status" role="status"></p>
+      <div id="records" class="records"></div>
+      <div class="actions compact" id="pagination" hidden>
+        <button id="previous" type="button">Previous</button>
+        <span id="page-number"></span>
+        <button id="next" type="button">Next</button>
+      </div>
+    </section>
+
+    <section class="panel stack" aria-labelledby="life-records-title">
+      <div class="section-title"><h2 id="life-records-title">OYCA LIFE experience requests</h2><button type="button" id="life-reload">Refresh requests</button></div>
+      <p id="life-status" class="status" role="status">Loading OYCA LIFE requests.</p>
+      <div id="life-records" class="records"></div>
+    </section>
+    <div class="admin-grid stack" id="settings" hidden>
+      <section class="panel" aria-labelledby="schedule-title">
+        <h2 id="schedule-title">Weekly availability</h2>
+        <form id="schedule">
+          <div class="fields">
+            <fieldset>
+              <legend>Working days</legend>
+              <div class="weekdays">
+                <label class="option"><input type="checkbox" name="weekday" value="1">Mon</label>
+                <label class="option"><input type="checkbox" name="weekday" value="2">Tue</label>
+                <label class="option"><input type="checkbox" name="weekday" value="3">Wed</label>
+                <label class="option"><input type="checkbox" name="weekday" value="4">Thu</label>
+                <label class="option"><input type="checkbox" name="weekday" value="5">Fri</label>
+                <label class="option"><input type="checkbox" name="weekday" value="6">Sat</label>
+                <label class="option"><input type="checkbox" name="weekday" value="7">Sun</label>
+              </div>
+            </fieldset>
+            <div class="field-grid">
+              <label>Opens at<input id="opens" type="time" step="1800" required></label>
+              <label>Closes at<input id="closes" type="time" step="1800" required></label>
+              <label>Break starts<input id="break-start" type="time" step="1800"></label>
+              <label>Break ends<input id="break-end" type="time" step="1800"></label>
+            </div>
+            <p class="hint">Use 30-minute increments. Leave both break fields blank for continuous hours.</p>
+            <button class="primary" type="submit">Save schedule</button>
+          </div>
+        </form>
+        <p id="schedule-status" class="status" role="status"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="exceptions-title">
+        <h2 id="exceptions-title">Holidays &amp; slot blocks</h2>
+        <form id="holiday">
+          <div class="fields">
+            <label>Holiday date<input id="holiday-date" type="date" required></label>
+            <button type="submit">Add holiday</button>
+          </div>
+        </form>
+        <div id="holidays" class="exceptions"></div>
+        <form id="block">
+          <div class="fields">
+            <div class="field-grid">
+              <label>Block date<input id="block-date" type="date" required></label>
+              <label>Start time<input id="block-time" type="time" step="1800" required></label>
+            </div>
+            <button type="submit">Block 30-minute slot</button>
+          </div>
+        </form>
+        <div id="blocks" class="exceptions"></div>
+        <p id="exception-status" class="status" role="status"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="payments-title">
+        <h2 id="payments-title">Consultation pricing</h2>
+        <p class="hint">5-minute introductions are free. Set fees for the optional 25-minute extensions.</p>
+        <p id="gateway-status" class="hint"></p>
+        <form id="payments">
+          <div class="fields">
+            <label class="option"><input type="checkbox" id="extensions-enabled"> Offer paid extensions</label>
+            <div id="fees" class="field-grid"></div>
+            <button class="primary" type="submit">Save extension pricing</button>
+          </div>
+        </form>
+        <p id="pricing-status" class="status" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <dialog id="action-dialog" aria-labelledby="action-title">
+    <h2 id="action-title">Booking action</h2>
+    <p id="action-summary" class="readout"></p>
+    <form id="action-form">
+      <div id="meeting-field" class="fields" hidden>
+        <label>Meeting link<input id="meeting-link" type="url" autocomplete="off"></label>
+        <p id="meeting-hint" class="hint"></p>
+      </div>
+      <div id="move-fields" class="fields" hidden>
+        <label>New date<select id="move-date"></select></label>
+        <label>New time (IST)<select id="move-time"></select></label>
+        <p class="hint">Approve the new time to send the updated meeting link.</p>
+      </div>
+      <p id="cancel-hint" class="hint" hidden></p>
+      <p id="action-status" class="status" role="status"></p>
+      <div class="actions">
+        <button id="action-save" class="primary" type="submit">Save</button>
+        <button id="action-back" type="button">Back</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sign in | OYCA</title>
+  <link rel="stylesheet" href="/assets/oyca-login.css">
+</head>
+<body>
+  <main>
+    <a class="brand" href="/">OYCA</a>
+    <h1 id="heading">Creator Studio</h1>
+    <p id="intro">Apne OYCA creator account se login karein.</p>
+    <form id="login-form" method="post">
+      <label id="email-field">Email<input id="email" type="email" autocomplete="username" required></label>
+      <label id="password-field"><span id="password-label">Password</span><input id="password" type="password" autocomplete="current-password" required></label>
+      <label id="confirm-field" hidden>Confirm new password<input id="confirm" type="password" autocomplete="new-password" minlength="8"></label>
+      <button id="submit" type="submit" disabled>Login karein</button>
+      <button id="google-login" class="social-button google-button" type="button">Google se login / signup karein</button>
+      <button id="instagram-login" class="social-button" type="button" hidden>Instagram se login / signup karein</button>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <button id="forgot" class="text-button" type="button">Password bhool gaye?</button>
+      <button id="signup" class="text-button" type="button">Creator account banayein</button>
+      <button id="back" class="text-button" type="button" hidden>Login par wapas jaayein</button>
+    </form>
+    <p><a id="switch-role" class="role-link" href="/admin.html">Admin login</a></p>
+    <noscript>OYCA login ke liye JavaScript enable karein.</noscript>
+  </main>
+  <script src="/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+  <script src="/assets/oyca-routes.js"></script>
+  <script src="/assets/oyca-auth.js"></script>
+  <script src="/assets/oyca-login.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+.lc{color:#f7ecdb;font:14px/1.5 system-ui;overflow-wrap:anywhere;margin:12px 0}
+.lc *{box-sizing:border-box}
+dialog.lc{margin:auto;border-radius:23px;border:1px solid #e9c99055;padding:18px;background:linear-gradient(135deg,#291f2b,#100f14);width:min(465px,94vw);max-height:88dvh;overscroll-behavior:contain}
+dialog.lc::backdrop{background:#08050ac9;backdrop-filter:blur(5px)}
+.lc .lc-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0}
+dialog.lc>.lc-group:first-child{position:sticky;top:-18px;background:#211a23;z-index:2;justify-content:space-between;margin:-18px -18px 16px;padding:10px 18px;font:21px Georgia}
+.lc .lc-card{border:1px solid #eacc902b;border-radius:18px;padding:16px;background:#1c1920;margin:12px 0}
+.lc .lc-card strong{display:block;font:21px Georgia;color:#fff1dd;margin:7px 0}
+.lc small{font:600 11px system-ui;color:#fbd694;letter-spacing:1px}
+.lc p,.lc span{font:14px/1.5 system-ui;color:#d1c3ce;margin:7px 0}
+.lc button{padding:10px 14px;min-height:44px;cursor:pointer;font:600 13px system-ui;background:#302832;border:1px solid #edd39444;border-radius:24px;color:#f6dfb7}
+.lc [aria-pressed=true],.lc .lc-gold{background:linear-gradient(110deg,#fff0ce,#e7bc78);color:#21170f}
+.lc input:not([type=checkbox]),.lc textarea,.lc select{font:16px system-ui;width:100%;display:block;min-width:0;padding:12px;background:#100e12;color:white;border-radius:12px;border:1px solid #fff2;margin:5px 0 12px}
+.lc label{display:block;margin:10px 0}
+.lc input[type=checkbox]{width:17px;vertical-align:middle;accent-color:#f7d499}
